@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <style>
+        body {
+            background-color: #fff5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars from hearts */
+            font-family: 'Arial', sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            border: 2px solid #ffccd5;
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 60px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover {
+            background: #c9184a;
+            transform: translateY(-2px);
+        }
+
+        #content-wrap { display: none; }
+
+        /* Falling Hearts Styling */
+        .falling-heart {
+            position: absolute;
+            top: -10%;
+            color: #ff4d6d;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div class="heart-icon">❤️</div>
+        <div id="intro">
+            <h2>I have a secret...</h2>
+            <button onclick="revealAll()">Open it</button>
+        </div>
+
+        <div id="content-wrap">
+            <h1 style="color: #c9184a;">You're my favorite.</h1>
+            <p>Every day with you is a gift. I wanted to make something small to remind you how much you mean to me.</p>
+            <p style="font-size: 0.8rem; color: #ff8fa3;">(Turn your sound up! 🎵)</p>
+        </div>
+    </div>
+
+    <script>
+        function revealAll() {
+            // Hide intro, show message
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('content-wrap').style.display = 'block';
+
+            // Play Music
+            const audio = document.getElementById('loveSong');
+            audio.play();
+
+            // Start Hearts
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.opacity = Math.random();
+            
+            document.body.appendChild(heart);
+
+            // Clean up hearts so the computer doesn't lag
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
